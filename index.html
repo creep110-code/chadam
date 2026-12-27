@@ -1287,6 +1287,7 @@ a {
     <h3 class="modal-title">예약서가 준비됐어요</h3>
     <p class="modal-desc">아래 버튼을 누르면 문자 앱이 열리면서 예약 내용이 자동으로 들어갑니다.</p>
     <textarea id="bookingSummaryText" class="summary-box" readonly></textarea>
+    <div id="bookingAutoStatus" style="display:none;margin:10px 0 0;padding:11px 13px;border-radius:12px;font-size:13px;line-height:1.45;font-weight:700;"></div>
     <div class="modal-btns">
       <a class="btn-emerald" id="sendSmsLink" href="sms:010-5489-8995">문자로 예약 접수하기</a>
       <button type="button" class="btn-outline" id="selectSummaryBtn">예약 내용 복사하기</button>
@@ -1340,9 +1341,13 @@ a {
   const KEY_HISTORY = 'chadam_booking_history';
   const KEY_REV_IDS = 'review_ids';
   const REVIEW_TAGS = ['소음이 없어요', '광택이 살았어요', '실내가 깔끔해요', '친절해요', '야간에도 꼼꼼해요', '재방문 의사 있어요'];
+  // Google Apps Script 백엔드 (공유 후기 DB + 예약 자동 접수/이메일 알림)
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwTY_uU-CAN0R0cnB071E-ksebqNyAfN8neRd26yXHmVPdjJOZd-08pMb0fZi0zE-Trcw/exec';
 
   let revRating = 5;
   let revSelectedTags = new Set();
+  let serverReviews = [];
+  let serverReviewsLoaded = false;
 
   const defaultDate = () => {
     const d = new Date(Date.now() + 86400000);
@@ -1649,6 +1654,53 @@ a {
     document.getElementById('confirmModal').classList.add('open');
     renderHistory();
     showToast('예약서를 저장했어요');
+
+    // 백엔드로도 자동 접수 (시트 저장 + 이메일 알림)
+    const autoEl = document.getElementById('bookingAutoStatus');
+    if (autoEl) {
+      if (BACKEND_URL) {
+        autoEl.style.display = 'block';
+        autoEl.style.background = '#eef4ff';
+        autoEl.style.color = '#25467a';
+        autoEl.textContent = '⏳ 시현님께 자동 접수 중...';
+        fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'booking',
+            area: state.area,
+            date: state.date,
+            time: state.time,
+            course: course.name,
+            size: size.label,
+            carModel: state.carModel,
+            carPlate: state.carPlate,
+            addons: addonNames.join(', '),
+            payMethod: payLabel,
+            cashReceipt: crLabel || '',
+            custName: state.custName,
+            custPhone: state.custPhone,
+            custMemo: state.custMemo,
+            estimate: isInquiry ? '별도 문의' : won(total),
+            summary
+          })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (!data || !data.ok) throw new Error('not ok');
+            autoEl.style.background = '#e7f8ee';
+            autoEl.style.color = '#157347';
+            autoEl.textContent = '✅ 시현님께 자동 접수 및 이메일 알림이 전송됐어요!';
+          })
+          .catch(() => {
+            autoEl.style.background = '#fff4e5';
+            autoEl.style.color = '#8a5300';
+            autoEl.textContent = '⚠️ 자동 접수에 실패했어요. 아래 문자나 전화로 예약해 주세요.';
+          });
+      } else {
+        autoEl.style.display = 'none';
+      }
+    }
   }
 
   // Bind inputs
@@ -1691,7 +1743,7 @@ a {
     });
   }
 
-  function renderReviews() {
+  function getLocalReviews() {
     const ids = getReviewIds();
     const list = [];
     ids.forEach(id => {
@@ -1700,6 +1752,35 @@ a {
         if (raw) list.push(JSON.parse(raw));
       } catch {}
     });
+    return list;
+  }
+
+  function removeLocalReview(id) {
+    try {
+      localStorage.removeItem(`review:${id}`);
+      const ids = getReviewIds().filter(x => x !== id);
+      localStorage.setItem(KEY_REV_IDS, JSON.stringify(ids));
+    } catch {}
+  }
+
+  function loadReviews() {
+    if (!BACKEND_URL) return Promise.resolve();
+    return fetch(BACKEND_URL + '?action=reviews', { cache: 'no-store' })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.ok && Array.isArray(data.reviews)) {
+          serverReviews = data.reviews;
+          serverReviewsLoaded = true;
+          renderReviews();
+        }
+      })
+      .catch(() => { /* 서버를 못 불러오면 localStorage 후기 그대로 유지 */ });
+  }
+
+  function renderReviews() {
+    const serverIds = new Set(serverReviews.map(r => r.id));
+    const localOnly = getLocalReviews().filter(r => !serverIds.has(r.id));
+    const list = serverReviews.concat(localOnly);
 
     document.getElementById('appReviewCount').textContent = `${list.length}건`;
     if (list.length > 0) {
@@ -1773,7 +1854,31 @@ a {
     document.querySelectorAll('#starPicker .star-btn').forEach(b => b.classList.add('on'));
     renderReviewTags();
     renderReviews();
-    showToast('소중한 후기 감사합니다!');
+
+    if (BACKEND_URL) {
+      showToast('후기 등록 중...');
+      fetch(BACKEND_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'review',
+          rating: item.rating,
+          tags: item.tags,
+          name: item.name,
+          course: item.course,
+          body: item.body
+        })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (!data || !data.ok) throw new Error('not ok');
+          removeLocalReview(id);
+          return loadReviews().then(() => showToast('소중한 후기 감사합니다!'));
+        })
+        .catch(() => { showToast('소중한 후기 감사합니다!'); });
+    } else {
+      showToast('소중한 후기 감사합니다!');
+    }
   }
 
   // Tabs
@@ -1785,7 +1890,7 @@ a {
       document.getElementById('view-' + target).classList.add('active');
       document.getElementById('stickyBar').style.display = target === 'book' ? 'flex' : 'none';
       if (target === 'history') renderHistory();
-      if (target === 'reviews') renderReviews();
+      if (target === 'reviews') { renderReviews(); loadReviews(); }
     };
   });
 
@@ -1833,6 +1938,7 @@ a {
   renderHistory();
   renderReviewTags();
   renderReviews();
+  loadReviews();
 
   // PWA Service Worker & Home Screen Install Button
   if ('serviceWorker' in navigator) {

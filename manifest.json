@@ -1,0 +1,10 @@
+{
+  "name": "차담 출장세차",
+  "short_name": "차담세차",
+  "description": "서울 전 지역 무소음 워터리스 디테일링 출장세차 · 간편 견적 및 예약",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0C0E12",
+  "theme_color": "#0C0E12",
+  "lang": "ko"
+}

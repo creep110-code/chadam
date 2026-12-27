@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="차담세차">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>차담 출장세차</title>
 <style>
 /*
@@ -937,6 +939,54 @@ a {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.install-chip {
+  appearance: none;
+  background: rgba(216, 191, 152, 0.14);
+  border: 1px solid rgba(216, 191, 152, 0.45);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.install-chip:active {
+  transform: scale(0.97);
+}
+
+.install-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 18px;
+  text-align: left;
+}
+
+.install-guide-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.install-guide-item strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
 </style>
 </head>
 <body>
@@ -948,7 +998,10 @@ a {
         <h1 class="brand-name">차담 출장세차</h1>
         <span class="brand-slogan">차에 마음을 담다 · 무소음 워터리스 디테일링</span>
       </div>
-      <a class="call-chip" href="tel:010-5489-8995">전화 문의</a>
+      <div class="hero-actions">
+        <button type="button" class="install-chip" id="installAppBtn">앱 추가</button>
+        <a class="call-chip" href="tel:010-5489-8995">전화 문의</a>
+      </div>
     </div>
     <div class="hero-meta">
       <span class="meta-pill">서울 전 지역</span>
@@ -1780,7 +1833,80 @@ a {
   renderHistory();
   renderReviewTags();
   renderReviews();
+
+  // PWA Service Worker & Home Screen Install Button
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById('installAppBtn');
+  const installModal = document.getElementById('installModal');
+  const closeInstallBtn = document.getElementById('closeInstallModalBtn');
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone && installBtn) {
+    installBtn.style.display = 'none';
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn && !isStandalone) installBtn.textContent = '앱 설치';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.style.display = 'none';
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          installBtn.style.display = 'none';
+        }
+      } else if (installModal) {
+        installModal.classList.add('open');
+      }
+    });
+  }
+
+  if (closeInstallBtn && installModal) {
+    closeInstallBtn.addEventListener('click', () => installModal.classList.remove('open'));
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) installModal.classList.remove('open');
+    });
+  }
 })();
 </script>
+
+<!-- Install Guide Modal -->
+<div class="modal-backdrop" id="installModal">
+  <div class="modal">
+    <h3 class="modal-title">홈 화면에 앱처럼 추가</h3>
+    <p class="modal-desc">설치 없이 바탕화면에 <strong>차담세차</strong> 아이콘을 추가해 바로 열 수 있어요.</p>
+    <div class="install-guide-list">
+      <div class="install-guide-item">
+        <strong>안드로이드 (크롬)</strong>
+        오른쪽 위 <strong>⋮ (점 3개)</strong> → <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong> → <strong>추가</strong>
+      </div>
+      <div class="install-guide-item">
+        <strong>아이폰 (사파리)</strong>
+        아래 가운데 <strong>공유(□↑)</strong> → <strong>홈 화면에 추가</strong> → <strong>추가</strong>
+      </div>
+      <div class="install-guide-item">
+        <strong>카톡·피클 안에서 여셨다면</strong>
+        먼저 <strong>크롬</strong> 또는 <strong>사파리</strong>로 주소를 열어 주세요!
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-emerald" id="closeInstallModalBtn">확인</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

@@ -1217,7 +1217,7 @@ a {
           <span class="step-hint">3대 이상 10% 할인</span>
         </div>
         <p style="font-size:13px;color:var(--ink-dim);margin:0 0 8px;">
-          외부 워터리스 세차 기준 단가입니다. 현장 카드결제·지출증빙 현금영수증 발급 가능합니다.
+          외부 워터리스 세차 기준 단가입니다. 비대면 법인카드 결제(페이업 링크·수기)·현장 카드결제·지출증빙 현금영수증 발급 가능합니다.
         </p>
         <table class="corp-table">
           <thead>
@@ -1247,7 +1247,7 @@ a {
         </div>
         <div class="faq-item">
           <button class="faq-q"><span>카드 결제와 현금영수증이 되나요?</span><span>⌄</span></button>
-          <div class="faq-a">네, 현장 카드 결제·계좌이체·현금영수증(소득공제/지출증빙) 모두 지원합니다.</div>
+          <div class="faq-a">네, 비대면 카드 결제(페이업 카톡·문자 링크, 수기 결제 · 개인/법인카드 가능), 현장 카드 결제, 계좌이체, 현금영수증(소득공제/지출증빙) 모두 지원합니다.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q"><span>리뷰 이벤트 혜택은 어떻게 받나요?</span><span>⌄</span></button>
@@ -1332,10 +1332,14 @@ a {
   ];
 
   const PAY_METHODS = [
-    { id: 'payup', name: '비대면 카드결제 (페이업 링크)', desc: '예약 확정 후 카톡·문자로 결제 링크 발송 · 법인카드 가능' },
+    { id: 'payup', name: '비대면 카드결제 (페이업)', desc: '예약 확인 후 카톡·문자 결제 링크 발송 · 개인·법인카드' },
     { id: 'transfer', name: '계좌이체 (토스뱅크)', desc: '예약서 확인 후 아래 사업자 계좌로 입금' },
     { id: 'onsite', name: '현장 결제 (카드단말기 · 현금)', desc: '작업 완료 확인 후 현장에서 결제' }
   ];
+
+  // 페이업 인시오 상품 URL이 등록되면 코스 id별로 URL을 넣어 주세요. (예: { basic_combo: 'https://...' })
+  // 비어 있는 동안에는 결제 버튼이 표시되지 않습니다.
+  const PAYUP_COURSE_LINKS = {};
 
   const KEY_DRAFT = 'chadam_booking_draft';
   const KEY_HISTORY = 'chadam_booking_history';
@@ -1524,11 +1528,16 @@ a {
 
     const box = document.getElementById('payDetailBox');
     if (state.payMethod === 'payup') {
+      const payLink = PAYUP_COURSE_LINKS[state.course];
+      const payLinkBtn = payLink
+        ? `<a class="btn-gold" href="${escapeHtml(payLink)}" target="_blank" rel="noopener">카드로 바로 결제하기</a>`
+        : '';
       box.innerHTML = `
         <div style="background:var(--bg);border:1px solid var(--gold-border);border-radius:10px;padding:12px;font-size:12.5px;color:var(--ink-dim);line-height:1.55;">
-          <strong style="color:var(--gold);">페이업 비대면 결제 안내</strong><br>
-          예약서를 보내 주시면 확인 후 고객님 휴대폰으로 안전한 카드 결제 링크를 보내 드립니다. (개인·법인카드 모두 가능 · 카드 영수증 자동 발행)<br>
-          <span style="color:var(--ink-mute);">* 실제 PG 결제 링크 연동은 가맹 승인 후 자동 연결됩니다.</span>
+          <strong style="color:var(--gold);">페이업 비대면 카드결제 안내</strong><br>
+          예약서를 보내 주시면 확인 후 <strong style="color:var(--ink);">카톡(알림톡)·문자 결제 링크</strong>를 보내 드립니다. (카드번호 수기 결제도 가능)<br>
+          개인·법인카드 모두 가능 · 5만 원 이상 할부 · 카드 영수증 자동 발행
+          ${payLinkBtn}
         </div>
       `;
     } else if (state.payMethod === 'transfer') {

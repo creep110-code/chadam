@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chadam-carwash-v1';
+const CACHE_NAME = 'chadam-carwash-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

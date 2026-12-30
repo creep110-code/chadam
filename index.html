@@ -1,1284 +1,972 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0C0E12">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17191D">
+<meta name="description" content="차담 출장세차 · CHADAM · PREMIUM MOBILE CAR CARE — 서울 강남·송파·강동·하남 미사, 지하주차장 무소음 워터리스 디테일링. 예상 견적과 예약을 온라인으로.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="차담 출장세차 · CHADAM — 차에 마음을 담다">
+<meta property="og:description" content="서울 강남·송파·강동 · 하남 미사 | 지하주차장 무소음 워터리스 디테일링">
+<meta property="og:url" content="https://creep110-code.github.io/chadam/">
+<meta property="og:image" content="https://creep110-code.github.io/chadam/assets/img/hero.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="차담세차">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>차담 출장세차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>차담 출장세차 · CHADAM — 차에 마음을 담다</title>
 <style>
-/*
-  Design Exploration (own-look.md):
-  Three things this page could be:
-  1. A bright cyan self-car-wash sign with bubbly water droplets.
-  2. A midnight boutique detailing bay — satin obsidian paintwork (#0C0E12), brushed champagne-gold trim (#D8BF98), recessed smoked-glass panels (#151820), ceramic white type (#F5F4F0), crisp emerald confirmation (#4CC38A).
-  3. A utilitarian yellow paper service ticket pad.
-
-  Chosen: #2 — A midnight boutique detailing bay.
-  Why: 차담 출장세차 services Genesis, Porsche, Bentley, Range Rover, and luxury sedans in quiet underground garages, often at night. A satin obsidian & champagne-gold concierge showroom aesthetic immediately communicates trust, quiet craftsmanship ("차에 마음을 담다"), and zero cheapness — with a clean waterless-only message.
-*/
-
+/* ==========================================================================
+   차담 출장세차 — Brand Design System (2026-12-28 확정)
+   #17191D deep charcoal · #B99A5B brushed gold · #C8C8C8 metallic gray · #FFFFFF
+   Luxurious yet simple: generous whitespace, hairline gold rules, quiet type.
+   ========================================================================== */
 :root {
-  --bg: #0C0E12;
-  --panel: #151820;
-  --panel-hi: #1C202B;
-  --line: #252A36;
-  --line-hi: #353C4D;
-  --ink: #F5F4F0;
-  --ink-dim: #A8AEB9;
-  --ink-mute: #6E7685;
-  --gold: #D8BF98;
-  --gold-soft: rgba(216, 191, 152, 0.14);
-  --gold-border: rgba(216, 191, 152, 0.42);
-  --emerald: #4CC38A;
-  --emerald-soft: rgba(76, 195, 138, 0.14);
-  --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --radius: 14px;
+  /* Brand palette */
+  --bg: #17191D;
+  --bg-deep: #121418;
+  --panel: #1D2026;
+  --panel-hi: #24272E;
+  --line: rgba(200, 200, 200, 0.14);
+  --line-hi: rgba(200, 200, 200, 0.24);
+  --line-soft: rgba(200, 200, 200, 0.08);
+  --gold: #B99A5B;
+  --gold-hi: #D2B77C;
+  --gold-soft: rgba(185, 154, 91, 0.12);
+  --gold-border: rgba(185, 154, 91, 0.42);
+  --gold-line: rgba(185, 154, 91, 0.46);
+  --sub: #C8C8C8;
+  --mute: #868C95;
+  --white: #FFFFFF;
+  /* legacy aliases kept for the booking/review widgets */
+  --ink: #FFFFFF;
+  --ink-dim: #C8C8C8;
+  --ink-mute: #868C95;
+  --emerald: #B99A5B;
+  --emerald-soft: rgba(185, 154, 91, 0.12);
+  --font-ui: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'Cormorant Garamond', Georgia, 'Noto Sans KR', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Noto Sans KR', serif;
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --radius: 2px;
+  --header-h: 68px;
+  --max: 1180px;
+  color-scheme: dark;
 }
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); }
+body {
   margin: 0;
-  padding: 0;
   background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 16.5px;
-  line-height: 1.55;
-  min-height: 100dvh;
-  overscroll-behavior-y: none;
-}
-
-button, input, textarea, select {
-  font-family: inherit;
-  color: inherit;
-}
-
-button {
-  border: none;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(0.98);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.app {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
-}
-
-/* Hero Banner */
-.hero {
-  position: relative;
-  padding: 26px 18px 22px;
-  background: radial-gradient(circle at 85% 0%, rgba(216, 191, 152, 0.16), transparent 52%),
-              linear-gradient(180deg, #12151D 0%, #0C0E12 100%);
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand-mark {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.brand-name {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.brand-slogan {
-  font-size: 14.5px;
-  color: var(--gold);
-  font-weight: 500;
-}
-
-.call-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  min-height: 44px;
-  border-radius: 999px;
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-border);
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.meta-pill {
-  font-size: 13.5px;
-  color: var(--ink-dim);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  border-radius: 999px;
-}
-
-/* Mode Segmented Switch */
-.seg-wrap {
-  padding: 14px 18px 0;
-}
-
-.seg {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4px;
-}
-
-.seg-btn {
-  min-height: 44px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-dim);
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-
-.seg-btn.active {
-  background: var(--panel-hi);
-  color: var(--gold);
-  border: 1px solid var(--gold-border);
-}
-
-/* Main Grid */
-.main {
-  padding: 16px 18px;
-}
-
-.view {
-  display: none;
-}
-
-.view.active {
-  display: block;
-}
-
-@media (min-width: 820px) {
-  .app {
-    padding-bottom: 40px;
-  }
-  .sticky-bar {
-    display: none !important;
-  }
-  .book-layout {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  .summary-side {
-    position: sticky;
-    top: 20px;
-  }
-}
-
-/* Step Blocks */
-.step-block {
-  margin-bottom: 20px;
-}
-
-.step-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.step-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-
-.step-hint {
-  font-size: 13.5px;
-  color: var(--ink-mute);
-}
-
-/* Course Cards */
-.course-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.course-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  background: var(--panel);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  padding: 15px 16px;
-  transition: all 0.14s;
-}
-
-.course-card.selected {
-  border-color: var(--gold);
-  background: linear-gradient(135deg, rgba(216, 191, 152, 0.12), rgba(21, 24, 32, 1));
-}
-
-.course-info {
-  min-width: 0;
-  flex: 1;
-}
-
-.course-name {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.best-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: #141210;
-  background: var(--gold);
-  padding: 2px 7px;
-  border-radius: 5px;
-}
-
-.course-desc {
-  font-size: 14px;
-  color: var(--ink-dim);
-  margin-top: 4px;
-}
-
-.course-price {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gold);
-  white-space: nowrap;
-}
-
-/* Chips */
-.chip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.chip-grid.cols-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.chip-card {
-  min-height: 54px;
-  border-radius: 11px;
-  background: var(--panel);
-  border: 1.5px solid var(--line);
-  padding: 8px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  transition: all 0.12s;
-}
-
-.chip-card.selected {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-}
-
-.chip-label {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.chip-card.selected .chip-label {
-  color: var(--gold);
-}
-
-.chip-sub {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--ink-mute);
-}
-
-/* Addon Toggle Rows */
-.addon-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.addon-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  text-align: left;
-  background: var(--panel);
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 13px 15px;
-}
-
-.addon-row.selected {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-}
-
-.addon-row.benefit {
-  border-color: rgba(76, 195, 138, 0.35);
-  background: rgba(76, 195, 138, 0.06);
-}
-
-.addon-row.benefit.selected {
-  border-color: var(--emerald);
-  background: var(--emerald-soft);
-}
-
-.addon-title {
+  color: var(--white);
+  font-family: var(--font-sans);
   font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.addon-desc {
-  font-size: 13.5px;
-  color: var(--ink-dim);
-  margin-top: 3px;
-}
-
-.addon-price {
-  font-family: var(--font-mono);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--gold);
-  white-space: nowrap;
-}
-
-.addon-row.benefit .addon-price {
-  color: var(--emerald);
-}
-
-/* Form Inputs */
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.field {
-  margin-bottom: 12px;
-}
-
-.field:last-child {
-  margin-bottom: 0;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.label {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-dim);
-  margin-bottom: 6px;
-}
-
-.input, .textarea, .select {
-  width: 100%;
-  min-height: 48px;
-  background: var(--bg);
-  border: 1px solid var(--line-hi);
-  border-radius: 10px;
-  padding: 11px 13px;
-  font-size: 15.5px;
-  color: var(--ink);
-  outline: none;
-}
-
-.input:focus, .textarea:focus, .select:focus {
-  border-color: var(--gold);
-}
-
-.textarea {
-  min-height: 76px;
-  resize: vertical;
-}
-
-/* Receipt Summary Card */
-.receipt {
-  background: var(--panel);
-  border: 1px solid var(--gold-border);
-  border-radius: 16px;
-  padding: 18px;
-}
-
-.receipt-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gold);
-  margin: 0 0 12px;
-}
-
-.receipt-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 0;
-  font-size: 15px;
-  color: var(--ink-dim);
-}
-
-.receipt-row.discount {
-  color: var(--emerald);
-}
-
-.receipt-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 10px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line-hi);
-}
-
-.receipt-total-label {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.receipt-total-val {
-  font-family: var(--font-mono);
-  font-size: 25px;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.receipt-note {
-  font-size: 13.5px;
-  color: var(--ink-mute);
-  margin-top: 9px;
-  line-height: 1.5;
-}
-
-/* Primary Buttons */
-.btn-gold {
-  width: 100%;
-  min-height: 50px;
-  border-radius: 12px;
-  background: var(--gold);
-  color: #141210;
-  font-size: 15px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.btn-outline {
-  width: 100%;
-  min-height: 46px;
-  border-radius: 11px;
-  background: var(--panel-hi);
-  border: 1px solid var(--line-hi);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.btn-emerald {
-  width: 100%;
-  min-height: 48px;
-  border-radius: 11px;
-  background: var(--emerald);
-  color: #0B1912;
-  font-size: 14px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-/* Mobile Sticky Bottom Bar */
-.sticky-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  background: rgba(12, 14, 18, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line-hi);
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.sticky-price-box {
-  display: flex;
-  flex-direction: column;
-  min-width: 110px;
-}
-
-.sticky-label {
-  font-size: 12.5px;
-  color: var(--ink-mute);
-}
-
-.sticky-val {
-  font-family: var(--font-mono);
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.sticky-cta {
-  flex: 1;
-  min-height: 50px;
-  border-radius: 11px;
-  background: var(--gold);
-  color: #141210;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-/* Corporate Table */
-.corp-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-}
-
-.corp-table th, .corp-table td {
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-
-.corp-table th {
-  text-align: left;
-  color: var(--ink-dim);
-  font-weight: 600;
-}
-
-.corp-table td:last-child {
-  text-align: right;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--gold);
-}
-
-/* FAQ */
-.faq-item {
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-}
-
-.faq-item:last-child {
-  border-bottom: none;
-}
-
-.faq-q {
-  width: 100%;
-  text-align: left;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--ink);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 40px;
-}
-
-.faq-a {
-  font-size: 14.5px;
-  color: var(--ink-dim);
-  margin-top: 7px;
-  line-height: 1.6;
-  display: none;
-}
-
-.faq-item.open .faq-a {
-  display: block;
-}
-
-/* Reviews */
-.review-hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: linear-gradient(135deg, rgba(216, 191, 152, 0.12), rgba(21, 24, 32, 1));
-  border: 1px solid var(--gold-border);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.review-score-box {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.review-big-score {
-  font-family: var(--font-mono);
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.review-stars-static {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.review-sub {
-  font-size: 13.5px;
-  color: var(--ink-dim);
-  margin-top: 3px;
-}
-
-.star-picker {
-  display: flex;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.star-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px solid var(--line-hi);
-  color: var(--ink-mute);
-  font-size: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.1s;
-}
-
-.star-btn.on {
-  color: var(--gold);
-  border-color: var(--gold-border);
-  background: var(--gold-soft);
-}
-
-.tag-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.rtag-btn {
-  min-height: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--line-hi);
-  color: var(--ink-dim);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.rtag-btn.selected {
-  background: var(--gold-soft);
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.review-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 9px;
-}
-
-.review-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.review-author {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.review-meta {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--ink-mute);
-}
-
-.review-text {
-  font-size: 15.5px;
-  line-height: 1.6;
-  color: var(--ink);
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 7px 0;
-}
-
-.review-tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
-
-.review-pill {
-  font-size: 11px;
-  color: var(--gold);
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-border);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-/* Booking History Card */
-.history-item {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 10px;
-}
-
-.history-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.history-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--emerald);
-  background: var(--emerald-soft);
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.history-total {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.history-detail {
-  font-size: 13px;
-  color: var(--ink-dim);
-  line-height: 1.55;
-}
-
-/* Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: rgba(0,0,0,0.72);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 400px;
-  background: var(--panel);
-  border: 1px solid var(--gold-border);
-  border-radius: 16px;
-  padding: 18px;
-}
-
-.modal-title {
-  margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.modal-desc {
-  margin: 0 0 12px;
-  font-size: 13px;
-  color: var(--ink-dim);
-}
-
-.summary-box {
-  width: 100%;
-  min-height: 170px;
-  background: var(--bg);
-  border: 1px solid var(--line-hi);
-  border-radius: 10px;
-  padding: 11px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink);
-  resize: none;
-  outline: none;
-}
-
-.modal-btns {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.biz-footer {
-  text-align: center;
-  font-size: 13px;
-  color: var(--ink-mute);
-  padding: 20px 16px 8px;
+  font-weight: 400;
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-x: hidden;
 }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font-family: inherit; color: inherit; }
+button { border: none; background: none; padding: 0; cursor: pointer; }
+button:active { transform: scale(0.99); }
+::selection { background: rgba(185, 154, 91, 0.35); color: var(--white); }
 
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+/* ---------- Sticky Header ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  background: rgba(23, 25, 29, 0.72);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.site-header.scrolled { background: rgba(23, 25, 29, 0.94); border-bottom-color: var(--line-soft); }
+.header-inner {
+  max-width: var(--max); margin: 0 auto; height: var(--header-h); padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-emblem { width: 42px; height: auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-word { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 0.24em; color: var(--gold); margin-right: -0.24em; }
+.brand-sub { font-size: 10.5px; letter-spacing: 0.2em; color: var(--sub); margin-top: 6px; font-weight: 300; }
+.site-nav { display: flex; align-items: center; gap: 36px; }
+.site-nav a {
+  position: relative; padding: 8px 0; font-size: 14px; letter-spacing: 0.12em; color: var(--sub);
+  font-weight: 300; transition: color 0.25s;
+}
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--white); }
+.site-nav a:hover::after, .site-nav a.active::after { transform: scaleX(1); }
+.header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.install-link {
+  font-size: 11.5px; letter-spacing: 0.08em; color: var(--mute); font-weight: 300;
+  border-bottom: 1px solid rgba(200, 200, 200, 0.24); padding-bottom: 2px; transition: color 0.2s;
+}
+.install-link:hover { color: var(--sub); }
+.btn-header-call {
+  display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 18px;
+  border: 1px solid var(--gold-line); color: var(--gold); font-size: 13px; letter-spacing: 0.1em;
+  border-radius: var(--radius); white-space: nowrap; transition: background 0.25s, color 0.25s, border-color 0.25s;
+  font-weight: 400;
+}
+.btn-header-call:hover { background: var(--gold); border-color: var(--gold); color: #14120D; }
+.nav-toggle {
+  display: none; width: 38px; height: 38px; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  border: 1px solid var(--line-hi); border-radius: var(--radius);
+}
+.nav-toggle span { display: block; width: 16px; height: 1px; background: var(--white); transition: transform 0.3s, opacity 0.3s; }
+.nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.nav-install { display: none; }
+
+/* ---------- Type helpers ---------- */
+.kicker {
+  margin: 0 0 20px; font-family: var(--font-serif); font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.42em; color: var(--gold); text-transform: uppercase;
+}
+.section { position: relative; padding: clamp(84px, 9.5vw, 138px) 0; border-top: 1px solid rgba(185, 154, 91, 0.16); }
+.section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+.section-head h2 {
+  margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 300; letter-spacing: 0.02em; line-height: 1.3;
+}
+.section-desc { margin: 18px 0 0; color: var(--sub); font-size: 14.5px; font-weight: 300; line-height: 1.85; max-width: 680px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden;
+  background: var(--bg);
+}
+.hero-media { position: absolute; inset: 0; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(23, 25, 29, 0.86) 0%, rgba(23, 25, 29, 0.28) 28%, rgba(23, 25, 29, 0.42) 55%, rgba(23, 25, 29, 0.97) 100%),
+    linear-gradient(90deg, rgba(23, 25, 29, 0.94) 0%, rgba(23, 25, 29, 0.68) 32%, rgba(23, 25, 29, 0.14) 66%, rgba(23, 25, 29, 0.42) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2; width: 100%;
+  padding-top: calc(var(--header-h) + 56px);
+  padding-bottom: clamp(96px, 13vh, 170px);
+}
+.hero h1 {
+  margin: 0; font-weight: 300; font-size: clamp(42px, 6.2vw, 82px); letter-spacing: 0.06em;
+  line-height: 1.16; color: var(--white);
+}
+.hero-rule { width: 56px; height: 1px; background: var(--gold); margin: 30px 0 26px; }
+.hero-sub { margin: 0; color: var(--sub); font-size: clamp(14px, 1.2vw, 17px); font-weight: 300; letter-spacing: 0.01em; max-width: 640px; line-height: 1.8; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 42px; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 32px;
+  background: var(--gold); color: #14120D; font-size: 14.5px; font-weight: 700; letter-spacing: 0.08em;
+  border-radius: var(--radius); transition: background 0.25s, transform 0.25s;
+}
+.btn-primary:hover { background: var(--gold-hi); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 32px;
+  border: 1px solid rgba(255, 255, 255, 0.32); color: var(--white); font-size: 14.5px; font-weight: 300;
+  letter-spacing: 0.08em; border-radius: var(--radius); transition: border-color 0.25s, color 0.25s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-scroll {
+  position: absolute; z-index: 3; right: 34px; bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  font-family: var(--font-serif); font-size: 10.5px; letter-spacing: 0.32em; color: var(--sub); writing-mode: vertical-rl;
+}
+.hero-scroll::after { content: ""; width: 1px; height: 46px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollLine 2.4s ease-in-out infinite; }
+@keyframes scrollLine { 0%, 100% { opacity: 0.35; transform: scaleY(0.7); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+
+/* ---------- About pillars ---------- */
+.pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.pillar { border-top: 1px solid var(--gold-line); padding-top: 30px; }
+.pillar-no { font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.24em; color: var(--gold); }
+.pillar h3 { margin: 20px 0 12px; font-size: 20px; font-weight: 400; letter-spacing: 0.04em; }
+.pillar p { margin: 0; color: var(--sub); font-size: 14.5px; font-weight: 300; line-height: 1.85; }
+
+/* ---------- Services & gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.g-item { position: relative; margin: 0; overflow: hidden; background: var(--bg-deep); aspect-ratio: 3 / 2; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) brightness(0.9); transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1), filter 0.6s; }
+.g-item:hover img { transform: scale(1.05); filter: saturate(1) brightness(1); }
+.g-item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px 16px;
+  display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 300; letter-spacing: 0.1em; color: var(--white);
+  background: linear-gradient(180deg, transparent, rgba(15, 16, 19, 0.86));
+}
+.g-item figcaption::before { content: ""; width: 16px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; padding: 28px 22px 24px;
+  border: 1px solid var(--line); background: rgba(29, 32, 38, 0.55); border-radius: var(--radius);
+}
+.price-card.is-best { border-color: var(--gold-line); background: linear-gradient(180deg, rgba(185, 154, 91, 0.12), rgba(29, 32, 38, 0.45)); }
+.price-card .best-tag { position: absolute; top: -1px; right: -1px; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: #14120D; background: var(--gold); padding: 5px 9px; border-radius: 0; }
+.price-card h3 { margin: 0; font-size: 16.5px; font-weight: 500; letter-spacing: 0.03em; }
+.price-card p { margin: 10px 0 26px; font-size: 13px; color: var(--sub); font-weight: 300; line-height: 1.75; flex: 1; }
+.price-card .price { font-family: var(--font-serif); font-size: 32px; font-weight: 500; color: var(--gold); letter-spacing: 0.01em; line-height: 1; }
+.price-card .price span { font-family: var(--font-sans); font-size: 13px; font-weight: 400; color: var(--sub); margin-left: 4px; }
+.perk-note { margin: 24px 0 0; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 300; letter-spacing: 0.03em; color: var(--gold); }
+.perk-note::before { content: ""; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+/* ---------- Corporate ---------- */
+.corp-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
+.corp-copy h2 { margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 300; letter-spacing: 0.02em; line-height: 1.3; }
+.corp-desc { margin: 22px 0 0; color: var(--sub); font-size: 15px; font-weight: 300; line-height: 1.9; }
+.corp-note { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-soft); color: var(--sub); font-size: 13px; font-weight: 300; line-height: 1.9; }
+.corp-actions { margin-top: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.corp-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.link-gold { font-size: 13px; font-weight: 300; letter-spacing: 0.05em; color: var(--gold); border-bottom: 1px solid var(--gold-border); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; }
+.link-gold:hover { color: var(--gold-hi); border-color: var(--gold-hi); }
+.corp-table { width: 100%; border-collapse: collapse; }
+.corp-table th, .corp-table td { padding: 24px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.corp-table tr:first-child th, .corp-table tr:first-child td { border-top: 1px solid var(--gold-line); }
+.corp-table th { text-align: left; font-weight: 400; font-size: 16px; letter-spacing: 0.03em; color: var(--white); }
+.corp-table th span { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 300; letter-spacing: 0.02em; color: var(--mute); }
+.corp-table td { text-align: right; font-family: var(--font-serif); font-size: 25px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+.corp-table tr.recommended th { color: var(--gold-hi); }
+.corp-table tr.recommended td { color: var(--gold-hi); }
+.corp-table tr.recommended th span { color: var(--gold); opacity: 0.85; }
+.corp-footnote { margin: 14px 0 0; text-align: right; font-size: 12px; font-weight: 300; letter-spacing: 0.04em; color: var(--mute); }
+
+/* ---------- Reviews ---------- */
+.review-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border: 1px solid var(--gold-border); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 34px;
+  background: linear-gradient(135deg, rgba(185, 154, 91, 0.12), rgba(29, 32, 38, 0.3));
+}
+.review-score-box { display: flex; align-items: baseline; gap: 12px; }
+.review-big-score { font-family: var(--font-serif); font-size: 54px; font-weight: 500; line-height: 1; color: var(--gold); }
+.review-stars-static { color: var(--gold); font-size: 14px; letter-spacing: 3px; }
+.review-sub { font-size: 13px; font-weight: 300; color: var(--sub); margin-top: 6px; }
+.review-layout { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 30px; align-items: start; }
+.review-card { background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 10px; }
+.review-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.review-author { font-size: 15px; font-weight: 500; color: var(--white); }
+.review-meta { font-size: 12px; font-weight: 300; color: var(--mute); letter-spacing: 0.03em; }
+.review-text { font-size: 15px; line-height: 1.75; color: var(--sub); white-space: pre-wrap; word-break: break-word; margin: 8px 0; font-weight: 300; }
+.review-tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.review-pill { font-size: 11px; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border); padding: 3px 9px; border-radius: 999px; }
+.review-write { border: 1px solid var(--line); background: rgba(29, 32, 38, 0.55); border-radius: var(--radius); }
+.review-write summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 20px 22px; font-size: 15px; font-weight: 400; color: var(--white); letter-spacing: 0.03em; }
+.review-write summary::-webkit-details-marker { display: none; }
+.review-write summary .sum-left { display: flex; flex-direction: column; gap: 4px; }
+.review-write summary .sum-hint { font-size: 12px; font-weight: 300; color: var(--gold); letter-spacing: 0.02em; }
+.review-write summary::after { content: "+"; font-size: 20px; font-weight: 300; color: var(--gold); line-height: 1; transition: transform 0.3s; }
+.review-write[open] summary::after { transform: rotate(45deg); }
+.review-write .panel { border: none; border-top: 1px solid var(--line-soft); border-radius: 0; margin: 0; background: transparent; padding: 22px; }
+.star-picker { display: flex; gap: 6px; margin-top: 4px; }
+.star-btn { width: 44px; height: 44px; border-radius: var(--radius); background: var(--bg-deep); border: 1px solid var(--line-hi); color: var(--mute); font-size: 20px; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.star-btn.on { color: var(--gold); border-color: var(--gold-border); background: var(--gold-soft); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.rtag-btn { min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--bg-deep); border: 1px solid var(--line-hi); color: var(--sub); font-size: 12.5px; font-weight: 300; }
+.rtag-btn.selected { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+/* ---------- Booking (estimator) ---------- */
+#booking { padding-bottom: 120px; }
+.book-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: start; margin-top: 8px; }
+.summary-side { position: sticky; top: calc(var(--header-h) + 24px); }
+.step-block { margin-bottom: 36px; }
+.step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.step-title { display: inline-flex; align-items: baseline; gap: 10px; font-size: 17px; font-weight: 400; letter-spacing: 0.05em; color: var(--white); }
+.step-no { font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.14em; color: var(--gold); }
+.step-hint { font-size: 12px; font-weight: 300; color: var(--mute); letter-spacing: 0.02em; white-space: nowrap; }
+.course-list { display: flex; flex-direction: column; gap: 8px; }
+.course-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; text-align: left;
+  background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.course-card.selected { border-color: var(--gold); background: linear-gradient(135deg, rgba(185, 154, 91, 0.14), rgba(29, 32, 38, 0.6)); }
+.course-info { min-width: 0; flex: 1; }
+.course-name { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; color: var(--white); }
+.best-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #14120D; background: var(--gold); padding: 2px 7px; border-radius: 1px; }
+.course-desc { font-size: 13px; font-weight: 300; color: var(--sub); margin-top: 4px; }
+.course-price { font-family: var(--font-serif); font-size: 21px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+.chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.chip-card {
+  min-height: 58px; border-radius: var(--radius); background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line);
+  padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: all 0.15s;
+}
+.chip-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+.chip-label { font-size: 13.5px; font-weight: 500; color: var(--white); }
+.chip-card.selected .chip-label { color: var(--gold); }
+.chip-sub { font-size: 11.5px; font-weight: 300; color: var(--mute); }
+.addon-list { display: flex; flex-direction: column; gap: 8px; }
+.addon-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+  background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.addon-row.selected { border-color: var(--gold); background: var(--gold-soft); }
+.addon-row.benefit { border-color: var(--gold-border); background: rgba(185, 154, 91, 0.06); }
+.addon-row.benefit.selected { border-color: var(--gold); background: var(--gold-soft); }
+.addon-title { font-size: 15.5px; font-weight: 500; color: var(--white); }
+.addon-desc { font-size: 13px; font-weight: 300; color: var(--sub); margin-top: 3px; }
+.addon-price { font-family: var(--font-serif); font-size: 17px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+.addon-row.benefit .addon-price { color: var(--gold-hi); }
+.panel { background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 12px; }
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.label { display: block; font-size: 12px; letter-spacing: 0.06em; color: var(--sub); margin-bottom: 7px; font-weight: 400; }
+.input, .textarea, .select {
+  width: 100%; min-height: 48px; background: var(--bg-deep); border: 1px solid var(--line-hi); border-radius: var(--radius);
+  padding: 11px 13px; font-size: 15px; color: var(--white); outline: none; transition: border-color 0.2s;
+}
+.input:focus, .textarea:focus, .select:focus { border-color: var(--gold); }
+.input::placeholder, .textarea::placeholder { color: #5F6670; font-weight: 300; }
+.select option { background: var(--bg-deep); color: var(--white); }
+.textarea { min-height: 80px; resize: vertical; }
+.receipt {
+  background: linear-gradient(180deg, rgba(185, 154, 91, 0.11), rgba(29, 32, 38, 0.55) 34%);
+  border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 28px 26px;
+}
+.receipt-title { margin: 0 0 16px; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: var(--gold); }
+.receipt-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; font-size: 14px; font-weight: 300; color: var(--sub); }
+.receipt-row.discount { color: var(--gold-hi); }
+.receipt-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--gold-line); }
+.receipt-total-label { font-size: 14px; font-weight: 400; color: var(--white); letter-spacing: 0.04em; }
+.receipt-total-val { font-family: var(--font-serif); font-size: 36px; font-weight: 500; color: var(--gold); line-height: 1; }
+.receipt-note { font-size: 12px; font-weight: 300; color: var(--mute); margin-top: 14px; line-height: 1.75; }
+.btn-gold {
+  width: 100%; min-height: 52px; border-radius: var(--radius); background: var(--gold); color: #14120D;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.05em; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; margin-top: 18px; transition: background 0.2s;
+}
+.btn-gold:hover { background: var(--gold-hi); }
+.btn-outline {
+  width: 100%; min-height: 48px; border-radius: var(--radius); background: transparent; border: 1px solid var(--line-hi);
+  color: var(--white); font-size: 14px; font-weight: 300; letter-spacing: 0.03em; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-emerald {
+  width: 100%; min-height: 50px; border-radius: var(--radius); background: var(--gold); color: #14120D;
+  font-size: 14.5px; font-weight: 700; letter-spacing: 0.04em; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.btn-emerald:hover { background: var(--gold-hi); }
+.history-box { margin-top: 44px; border-top: 1px solid var(--line-soft); }
+.history-box summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 20px 2px; font-size: 14px; font-weight: 300; letter-spacing: 0.05em; color: var(--sub); }
+.history-box summary::-webkit-details-marker { display: none; }
+.history-box summary::after { content: "+"; font-size: 18px; font-weight: 300; color: var(--gold); transition: transform 0.3s; }
+.history-box[open] summary::after { transform: rotate(45deg); }
+.history-box summary .hist-count { color: var(--gold); margin-left: 8px; }
+.history-item { background: rgba(29, 32, 38, 0.55); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 10px; }
+.history-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.history-badge { font-size: 11px; font-weight: 400; letter-spacing: 0.04em; color: var(--gold); background: var(--gold-soft); padding: 3px 9px; border-radius: 999px; }
+.history-total { font-family: var(--font-serif); font-size: 18px; font-weight: 500; color: var(--gold); }
+.history-detail { font-size: 13px; font-weight: 300; color: var(--sub); line-height: 1.7; }
+
+/* ---------- FAQ ---------- */
+.faq-list { max-width: 840px; border-top: 1px solid var(--gold-line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 44px; padding: 22px 2px; font-size: 16px; font-weight: 400; letter-spacing: 0.02em; color: var(--white); }
+.faq-icon { color: var(--gold); font-size: 20px; font-weight: 300; line-height: 1; transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { display: none; padding: 0 2px 24px; color: var(--sub); font-size: 14.5px; font-weight: 300; line-height: 1.9; max-width: 720px; }
+.faq-item.open .faq-a { display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line-soft); background: var(--bg-deep); padding: 70px 0 60px; text-align: center; }
+.footer-emblem { width: 58px; margin: 0 auto 20px; opacity: 0.92; }
+.footer-brand { margin: 0 0 12px; font-size: 15px; font-weight: 400; letter-spacing: 0.16em; color: var(--white); }
+.footer-meta { margin: 4px 0; font-size: 12.5px; font-weight: 300; letter-spacing: 0.04em; color: var(--mute); }
+.footer-meta a { color: var(--sub); }
+.footer-slogan { margin: 26px 0 0; font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.34em; color: var(--gold); }
+
+/* ---------- Mobile sticky bar ---------- */
+.sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; display: none; align-items: center; gap: 12px;
+  background: rgba(18, 20, 24, 0.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--gold-line); padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+}
+.sticky-bar.show { display: flex; }
+.sticky-price-box { display: flex; flex-direction: column; min-width: 104px; }
+.sticky-label { font-size: 11px; font-weight: 300; letter-spacing: 0.05em; color: var(--mute); }
+.sticky-val { font-family: var(--font-serif); font-size: 24px; font-weight: 500; color: var(--gold); line-height: 1.15; }
+.sticky-cta { flex: 1; min-height: 48px; border-radius: var(--radius); background: var(--gold); color: #14120D; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+
+/* ---------- Modals ---------- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(8, 9, 11, 0.82); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
+.modal-backdrop.open { display: flex; }
+.modal-card { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 28px 26px; }
+.modal-title { margin: 0 0 8px; font-size: 17px; font-weight: 500; letter-spacing: 0.04em; color: var(--gold); }
+.modal-desc { margin: 0 0 14px; font-size: 13px; font-weight: 300; color: var(--sub); line-height: 1.75; }
+.summary-box { width: 100%; min-height: 176px; background: var(--bg-deep); border: 1px solid var(--line-hi); border-radius: var(--radius); padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; color: var(--white); resize: none; outline: none; }
+.modal-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.install-guide-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; text-align: left; }
+.install-guide-item { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 15px; font-size: 13.5px; font-weight: 300; line-height: 1.65; color: var(--sub); }
+.install-guide-item strong { color: var(--gold); display: block; margin-bottom: 4px; font-weight: 500; }
 .toast {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px);
-  background: var(--gold);
-  color: #141210;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.2s;
-  z-index: 120;
-  white-space: nowrap;
+  position: fixed; top: 86px; left: 50%; transform: translateX(-50%) translateY(-14px); background: var(--gold); color: #14120D;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.02em; padding: 11px 20px; border-radius: var(--radius); opacity: 0; pointer-events: none;
+  transition: all 0.25s; z-index: 120; white-space: nowrap; max-width: 92vw;
 }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .corp-layout { grid-template-columns: 1fr; }
+  .review-layout { grid-template-columns: 1fr; }
+  .book-layout { grid-template-columns: 1fr; }
+  .summary-side { position: static; }
 }
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+@media (max-width: 880px) {
+  :root { --header-h: 60px; }
+  .container { padding: 0 20px; }
+  .header-inner { padding: 0 18px; gap: 10px; }
+  .brand { gap: 9px; }
+  .brand-emblem { width: 32px; }
+  .brand-word { font-size: 18px; letter-spacing: 0.2em; margin-right: -0.2em; }
+  .brand-sub { font-size: 9px; letter-spacing: 0.16em; margin-top: 5px; }
+  .site-nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(23, 25, 29, 0.98); border-bottom: 1px solid var(--line-soft); padding: 4px 22px 18px;
+    transform: translateY(-10px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s;
+  }
+  .site-nav.open { transform: none; opacity: 1; pointer-events: auto; }
+  .site-nav a { padding: 15px 2px; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+  .site-nav a::after { display: none; }
+  .site-nav a.active { color: var(--gold); }
+  .nav-toggle { display: inline-flex; }
+  .install-link { display: none; }
+  .nav-install { display: inline-flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 44px; border: 1px solid var(--gold-line); color: var(--gold); font-size: 13px; letter-spacing: 0.06em; border-radius: var(--radius); }
+  .btn-header-call { height: 34px; padding: 0 13px; font-size: 12px; letter-spacing: 0.06em; }
+  .header-actions { gap: 8px; }
+  .hero-media img { object-position: 62% 50%; }
+  .hero-veil { background: linear-gradient(180deg, rgba(23, 25, 29, 0.88) 0%, rgba(23, 25, 29, 0.34) 30%, rgba(23, 25, 29, 0.55) 55%, rgba(23, 25, 29, 0.98) 100%); }
+  .hero-content { padding-bottom: 86px; }
+  .hero-rule { margin: 22px 0 20px; }
+  .hero-cta { margin-top: 32px; gap: 10px; }
+  .btn-primary, .btn-ghost { height: 50px; padding: 0 22px; font-size: 14px; flex: 1 1 auto; }
+  .hero-scroll { display: none; }
+  .pillar-grid { grid-template-columns: 1fr; gap: 30px; }
+  .gallery { grid-template-columns: 1fr; gap: 10px; }
+  .price-grid { gap: 10px; margin-top: 40px; }
+  .price-card { padding: 22px 18px 20px; }
+  .corp-table th { font-size: 15px; }
+  .corp-table td { font-size: 21px; }
+  .corp-table th, .corp-table td { padding: 20px 2px; }
+  .review-hero { padding: 20px; flex-direction: column; align-items: flex-start; }
+  .review-big-score { font-size: 44px; }
+  .step-head { flex-wrap: wrap; }
+  .step-hint { white-space: normal; }
+  .receipt { padding: 22px 20px; }
+  .field-row { grid-template-columns: 1fr; }
+  .faq-q { font-size: 15px; padding: 19px 2px; }
+  .site-footer { padding: 56px 0 48px; }
+  #booking { padding-bottom: 130px; }
+  .sticky-bar { padding-left: 16px; padding-right: 16px; }
 }
-
-.install-chip {
-  appearance: none;
-  background: rgba(216, 191, 152, 0.14);
-  border: 1px solid rgba(216, 191, 152, 0.45);
-  color: var(--gold);
-  border-radius: 999px;
-  padding: 9px 14px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
+@media (max-width: 560px) {
+  .price-grid { grid-template-columns: 1fr; }
+  .chip-grid { grid-template-columns: repeat(3, 1fr); }
+  .chip-label { font-size: 12.5px; }
+  .course-card { padding: 14px 14px; }
+  .course-name { font-size: 15px; }
+  .course-price { font-size: 19px; }
+  .brand-sub { display: none; }
 }
-
-.install-chip:active {
-  transform: scale(0.97);
-}
-
-.install-guide-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 14px 0 18px;
-  text-align: left;
-}
-
-.install-guide-item {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--text);
-}
-
-.install-guide-item strong {
-  color: var(--gold);
-  display: block;
-  margin-bottom: 4px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-scroll::after { animation: none; }
+  .g-item img { transition: none; }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoWash",
+  "name": "차담 출장세차",
+  "alternateName": "CHADAM · PREMIUM MOBILE CAR CARE",
+  "slogan": "차에 마음을 담다",
+  "url": "https://creep110-code.github.io/chadam/",
+  "telephone": "+82-10-5489-8995",
+  "email": "creep110@naver.com",
+  "image": "https://creep110-code.github.io/chadam/assets/img/hero.jpg",
+  "priceRange": "50,000원~",
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "서울 강남구" },
+    { "@type": "AdministrativeArea", "name": "서울 송파구" },
+    { "@type": "AdministrativeArea", "name": "서울 강동구" },
+    { "@type": "AdministrativeArea", "name": "경기 하남시 미사" }
+  ],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "15:00",
+    "closes": "21:00"
+  }],
+  "makesOffer": [
+    { "@type": "Offer", "name": "내외부 기본 워터리스", "price": "70000", "priceCurrency": "KRW" },
+    { "@type": "Offer", "name": "내부 디테일", "price": "50000", "priceCurrency": "KRW" },
+    { "@type": "Offer", "name": "기본 + 내부 풀케어", "price": "100000", "priceCurrency": "KRW" },
+    { "@type": "Offer", "name": "외부 워터리스", "price": "50000", "priceCurrency": "KRW" }
+  ]
+}
+</script>
 </head>
 <body>
-<div class="app">
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-top">
-      <div class="brand-mark">
-        <h1 class="brand-name">차담 출장세차</h1>
-        <span class="brand-slogan">차에 마음을 담다 · 무소음 워터리스 디테일링</span>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="install-chip" id="installAppBtn">앱 추가</button>
-        <a class="call-chip" href="tel:010-5489-8995">전화 문의</a>
-      </div>
-    </div>
-    <div class="hero-meta">
-      <span class="meta-pill">서울 전 지역</span>
-      <span class="meta-pill">매일 15:00 ~ 21:00 (야간 상담)</span>
-      <span class="meta-pill">지하주차장 무소음 작업</span>
-      <span class="meta-pill">카드 · 현금영수증</span>
-    </div>
-  </header>
 
-  <!-- Navigation Switch -->
-  <div class="seg-wrap">
-    <div class="seg" role="tablist">
-      <button class="seg-btn active" data-view="book">견적·예약</button>
-      <button class="seg-btn" data-view="reviews">고객 후기</button>
-      <button class="seg-btn" data-view="corp">법인·FAQ</button>
-      <button class="seg-btn" data-view="history">내 예약</button>
+<!-- ============ Sticky Header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="차담 출장세차 홈으로">
+      <img class="brand-emblem" src="assets/img/logo-emblem.png" alt="">
+      <span class="brand-text">
+        <span class="brand-word">CHADAM</span>
+        <span class="brand-sub">차담 출장세차</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="#about" data-nav="about">소개</a>
+      <a href="#services" data-nav="services">서비스</a>
+      <a href="#corporate" data-nav="corporate">법인</a>
+      <a href="#booking" data-nav="booking">예약</a>
+      <button type="button" class="nav-install js-install">홈 화면에 앱 추가</button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="install-link js-install" id="installAppBtn">앱 추가</button>
+      <a class="btn-header-call" href="tel:010-5489-8995">전화 문의</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span>
+      </button>
     </div>
   </div>
+</header>
 
-  <main class="main">
-    <!-- VIEW 1: BOOKING & ESTIMATE -->
-    <section id="view-book" class="view active">
-      <div class="book-layout">
-        <div>
-          <!-- Step 1: Course -->
-          <div class="step-block">
-            <div class="step-head">
-              <span class="step-title">1. 세차 코스 선택</span>
-              <span class="step-hint">하루 소수 정예 · 꼼꼼 시공</span>
-            </div>
-            <div class="course-list" id="courseList"></div>
-          </div>
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <picture class="hero-media">
+    <source srcset="assets/img/hero.webp" type="image/webp">
+    <img src="assets/img/hero.jpg" alt="무소음 워터리스 디테일링을 마친 프리미엄 세단" fetchpriority="high">
+  </picture>
+  <div class="hero-veil"></div>
+  <div class="container hero-content">
+    <p class="kicker">PREMIUM MOBILE CAR CARE</p>
+    <h1>차에 마음을 담다</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">서울 강남·송파·강동 · 하남 미사 | 지하주차장 무소음 워터리스 디테일링</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#booking">예상 견적 · 예약</a>
+      <a class="btn-ghost" href="#corporate">법인 정기관리 문의</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#about" aria-label="소개로 내려가기">SCROLL</a>
+</section>
 
-          <!-- Step 2: Vehicle Size -->
-          <div class="step-block">
-            <div class="step-head">
-              <span class="step-title">2. 차종 선택</span>
-              <span class="step-hint">현장 오염도·크기에 따라 조정 가능</span>
-            </div>
-            <div class="chip-grid" id="sizeGrid"></div>
-          </div>
+<!-- ============ About / Pillars ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">ABOUT CHADAM</p>
+      <h2>조용하고, 정확하게.<br>차 한 대에 마음을 담습니다.</h2>
+    </div>
+    <div class="pillar-grid">
+      <article class="pillar reveal">
+        <span class="pillar-no">01</span>
+        <h3>무소음 워터리스</h3>
+        <p>물 튐·소음 없이 아파트·오피스텔 지하주차장 어디서나</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="pillar-no">02</span>
+        <h3>야간 · 예약제 운영</h3>
+        <p>하루 소수 정예, 꼼꼼한 1인 책임 시공</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="pillar-no">03</span>
+        <h3>법인 · 개인 결제 지원</h3>
+        <p>페이업 비대면 카드(링크·수기)·현장 결제·지출증빙 현금영수증</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-          <!-- Step 3: Options & Review Benefit -->
-          <div class="step-block">
-            <div class="step-head">
-              <span class="step-title">3. 케어 옵션 &amp; 리뷰 혜택</span>
-              <span class="step-hint">선택 사항</span>
-            </div>
-            <div class="addon-list" id="addonList"></div>
-          </div>
+<!-- ============ Services & Portfolio ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">SERVICES</p>
+      <h2>서비스 &amp; 실제 작업</h2>
+    </div>
 
-          <!-- Step 4: Booking Info -->
-          <div class="step-block" id="bookingFormSection">
-            <div class="step-head">
-              <span class="step-title">4. 예약 정보 입력</span>
-              <span class="step-hint">입력 후 문자로 바로 접수</span>
-            </div>
+    <div class="gallery reveal">
+      <figure class="g-item">
+        <picture>
+          <source srcset="assets/img/work-1.webp" type="image/webp">
+          <img src="assets/img/work-1.jpg" alt="지하주차장에서 진행한 외부 워터리스 디테일링" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>외부 워터리스 · 디테일링</figcaption>
+      </figure>
+      <figure class="g-item">
+        <picture>
+          <source srcset="assets/img/work-2.webp" type="image/webp">
+          <img src="assets/img/work-2.jpg" alt="무광 도장면 바디 케어 완료 모습" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>내외부 프리미엄 케어</figcaption>
+      </figure>
+      <figure class="g-item">
+        <picture>
+          <source srcset="assets/img/work-3.webp" type="image/webp">
+          <img src="assets/img/work-3.jpg" alt="보닛 도장면 광택과 버핑 작업" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>도장면 광택 · 버핑</figcaption>
+      </figure>
+      <figure class="g-item">
+        <picture>
+          <source srcset="assets/img/work-4.webp" type="image/webp">
+          <img src="assets/img/work-4.jpg" alt="휠과 타이어 디테일 케어" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>휠 · 타이어 디테일</figcaption>
+      </figure>
+    </div>
 
-            <div class="panel">
-              <div class="field">
-                <label class="label" for="areaSelect">방문 지역 (서울)</label>
-                <select id="areaSelect" class="select"></select>
-              </div>
+    <div class="price-grid reveal">
+      <article class="price-card">
+        <h3>내외부 기본 워터리스</h3>
+        <p>외부 무소음 워터리스 + 실내 기본 청소</p>
+        <div class="price">70,000<span>원</span></div>
+      </article>
+      <article class="price-card">
+        <h3>내부 디테일</h3>
+        <p>시트·도어트림·틈새 집중 클리닝</p>
+        <div class="price">50,000<span>원</span></div>
+      </article>
+      <article class="price-card is-best">
+        <span class="best-tag">BEST</span>
+        <h3>기본 + 내부 풀케어</h3>
+        <p>실내외 정밀 케어 · 오염 집중 관리</p>
+        <div class="price">100,000<span>원</span></div>
+      </article>
+      <article class="price-card">
+        <h3>외부 워터리스</h3>
+        <p>도장면·유리·휠 무소음 외부 케어</p>
+        <div class="price">50,000<span>원~</span></div>
+      </article>
+    </div>
+    <p class="perk-note reveal">리뷰 작성 시 연막 살균(3만 원 상당) 또는 고체 왁스 택1 무료</p>
+  </div>
+</section>
 
-              <div class="field-row">
-                <div class="field">
-                  <label class="label" for="bookDate">희망 날짜</label>
-                  <input id="bookDate" class="input" type="date">
-                </div>
-                <div class="field">
-                  <label class="label" for="bookTime">희망 시간대</label>
-                  <select id="bookTime" class="select">
-                    <option value="15:00">15:00 (오후 3시)</option>
-                    <option value="17:00">17:00 (오후 5시)</option>
-                    <option value="19:00">19:00 (오후 7시)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-row">
-                <div class="field">
-                  <label class="label" for="carModel">차종 · 모델명</label>
-                  <input id="carModel" class="input" type="text" placeholder="예: 제네시스 GV70">
-                </div>
-                <div class="field">
-                  <label class="label" for="carPlate">차량 번호 뒷자리</label>
-                  <input id="carPlate" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 1234">
-                </div>
-              </div>
-
-              <div class="field-row">
-                <div class="field">
-                  <label class="label" for="custName">예약자 성함</label>
-                  <input id="custName" class="input" type="text" placeholder="홍길동">
-                </div>
-                <div class="field">
-                  <label class="label" for="custPhone">연락처</label>
-                  <input id="custPhone" class="input" type="tel" placeholder="010-0000-0000">
-                </div>
-              </div>
-
-              <div class="field">
-                <label class="label" for="custMemo">상세 위치 · 요청사항</label>
-                <textarea id="custMemo" class="textarea" placeholder="예: 지하 2층 B3 구역, 조수석 시트 얼룩 확인 부탁드립니다"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 5: Payment Method -->
-          <div class="step-block">
-            <div class="step-head">
-              <span class="step-title">5. 결제 방법 선택</span>
-              <span class="step-hint">온라인 선결제 · 현장 결제</span>
-            </div>
-            <div class="panel">
-              <div class="addon-list" id="payMethodList"></div>
-              <div id="payDetailBox" style="margin-top:12px;"></div>
-            </div>
-          </div>
+<!-- ============ Corporate / B2B ============ -->
+<section class="section" id="corporate">
+  <div class="container corp-layout">
+    <div class="corp-copy reveal">
+      <p class="kicker">CORPORATE CARE</p>
+      <h2>법인 · 임원차량<br>정기관리</h2>
+      <p class="corp-desc">정해진 주기로, 같은 기준으로.<br>임원차량과 법인 차량의 품격을 매일의 컨디션으로 지킵니다.</p>
+      <div class="corp-note">3대 이상 10% 할인 · 비대면 법인카드 결제(페이업 링크·수기) · 지출증빙 현금영수증 · 카드 영수증 자동 발행</div>
+      <div class="corp-actions">
+        <a class="btn-primary" href="tel:010-5489-8995">법인 상담 전화 (010-5489-8995)</a>
+        <div class="corp-links">
+          <a class="link-gold" href="mailto:creep110@naver.com?subject=%EC%B0%A8%EB%8B%B4%20%EC%B6%9C%EC%9E%A5%EC%84%B8%EC%B0%A8%20%EB%B2%95%EC%9D%B8%20%EC%A0%95%EA%B8%B0%EA%B4%80%EB%A6%AC%20%EC%83%81%EB%8B%B4">이메일 문의</a>
+          <button type="button" class="link-gold" id="copyEmailBtn" data-email="creep110@naver.com">이메일 주소 복사</button>
         </div>
-
-        <!-- Live Estimate Receipt -->
-        <aside class="summary-side">
-          <div class="receipt">
-            <h2 class="receipt-title">예상 견적서</h2>
-            <div id="receiptLines"></div>
-            <div class="receipt-total">
-              <span class="receipt-total-label">예상 합계</span>
-              <span class="receipt-total-val" id="receiptTotal">70,000원</span>
-            </div>
-            <div class="receipt-note">
-              결제 수단은 아래에서 선택하실 수 있으며, 심한 오염이나 특수 차종은 현장 확인 후 금액이 조정될 수 있습니다.
-            </div>
-            <button class="btn-gold" id="submitBookingBtn">결제 방법 포함 예약서 만들기</button>
-            <a class="btn-outline" style="margin-top:8px;" href="tel:010-5489-8995">바로 전화로 문의 (010-5489-8995)</a>
-          </div>
-        </aside>
       </div>
-    </section>
+    </div>
 
-    <!-- VIEW 2: REVIEWS -->
-    <section id="view-reviews" class="view">
-      <div class="review-hero">
-        <div>
-          <div class="review-score-box">
-            <span class="review-big-score" id="avgScoreVal">4.9</span>
-            <span class="review-stars-static" id="avgStarsText">★★★★★</span>
-          </div>
-          <div class="review-sub" id="reviewCountText">당근 기준 4.9점 (7건) · 앱 후기 0건</div>
+    <div class="reveal">
+      <table class="corp-table">
+        <tbody>
+          <tr>
+            <th>월 1회 <span>약 1시간 30분</span></th>
+            <td>70,000원</td>
+          </tr>
+          <tr>
+            <th>월 2회 (격주) <span>격주 정기 관리</span></th>
+            <td>100,000원</td>
+          </tr>
+          <tr class="recommended">
+            <th>월 4회 (주 1회 · 추천) <span>주 1회 상시 관리</span></th>
+            <td>120,000원</td>
+          </tr>
+          <tr>
+            <th>내부 디테일 추가 <span>1회당 추가</span></th>
+            <td>+50,000원~ / 회</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="corp-footnote">외부 워터리스 세차 기준 · 월 요금 (1대)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reviews ============ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">REVIEWS</p>
+      <h2>고객 후기</h2>
+    </div>
+
+    <div class="review-hero reveal">
+      <div>
+        <div class="review-score-box">
+          <span class="review-big-score" id="avgScoreVal">4.9</span>
+          <span class="review-stars-static" id="avgStarsText">★★★★★</span>
         </div>
-        <span class="meta-pill" style="border-color:rgba(76,195,138,0.4);color:var(--emerald);background:var(--emerald-soft);">리뷰 시 혜택 택1</span>
+        <div class="review-sub" id="reviewCountText">당근 기준 4.9점 (7건) · 앱 후기 0건</div>
+      </div>
+      <span class="review-pill" style="padding:6px 14px;font-size:12px;">리뷰 시 혜택 택1</span>
+    </div>
+
+    <div class="review-layout">
+      <div>
+        <div class="step-head">
+          <span class="step-title">등록된 후기</span>
+          <span class="step-hint" id="appReviewCount">0건</span>
+        </div>
+        <div id="reviewListWrap"></div>
       </div>
 
-      <div class="panel">
-        <div class="step-head" style="margin-bottom:8px;">
-          <span class="step-title">후기 남기기</span>
-          <span class="step-hint">연막살균 · 고체왁스 중 택 1 무료</span>
-        </div>
-
-        <div class="field">
-          <label class="label">만족도 별점</label>
-          <div class="star-picker" id="starPicker">
-            <button type="button" class="star-btn on" data-star="1">★</button>
-            <button type="button" class="star-btn on" data-star="2">★</button>
-            <button type="button" class="star-btn on" data-star="3">★</button>
-            <button type="button" class="star-btn on" data-star="4">★</button>
-            <button type="button" class="star-btn on" data-star="5">★</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="label">좋았던 점 선택 (복수 가능)</label>
-          <div class="tag-cloud" id="reviewTagCloud"></div>
-        </div>
-
-        <div class="field-row">
+      <details class="review-write">
+        <summary>
+          <span class="sum-left">
+            <span>후기 남기기</span>
+            <span class="sum-hint">연막살균 · 고체왁스 중 택 1 무료</span>
+          </span>
+        </summary>
+        <div class="panel">
           <div class="field">
-            <label class="label" for="revName">닉네임</label>
-            <input id="revName" class="input" type="text" placeholder="예: 잠실 GV70 오너">
+            <label class="label">만족도 별점</label>
+            <div class="star-picker" id="starPicker">
+              <button type="button" class="star-btn on" data-star="1">★</button>
+              <button type="button" class="star-btn on" data-star="2">★</button>
+              <button type="button" class="star-btn on" data-star="3">★</button>
+              <button type="button" class="star-btn on" data-star="4">★</button>
+              <button type="button" class="star-btn on" data-star="5">★</button>
+            </div>
           </div>
           <div class="field">
-            <label class="label" for="revCourse">이용 코스</label>
-            <select id="revCourse" class="select">
-              <option value="내외부 기본 워터리스">내외부 기본 워터리스</option>
-              <option value="기본 + 내부 디테일">기본 + 내부 디테일</option>
-              <option value="내부 디테일">내부 디테일</option>
-              <option value="외부 워터리스">외부 워터리스</option>
-              <option value="월 정기 세차">월 정기 세차</option>
-            </select>
+            <label class="label">좋았던 점 선택 (복수 가능)</label>
+            <div class="tag-cloud" id="reviewTagCloud"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="revName">닉네임</label>
+              <input id="revName" class="input" type="text" placeholder="예: 잠실 GV70 오너">
+            </div>
+            <div class="field">
+              <label class="label" for="revCourse">이용 코스</label>
+              <select id="revCourse" class="select">
+                <option value="내외부 기본 워터리스">내외부 기본 워터리스</option>
+                <option value="기본 + 내부 풀케어">기본 + 내부 풀케어</option>
+                <option value="내부 디테일">내부 디테일</option>
+                <option value="외부 워터리스">외부 워터리스</option>
+                <option value="월 정기 세차">월 정기 세차</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="revBody">솔직한 후기</label>
+            <textarea id="revBody" class="textarea" placeholder="시공 만족도나 좋았던 부분을 짧게 남겨 주세요."></textarea>
+          </div>
+          <button class="btn-gold" id="submitReviewBtn" type="button">후기 등록하기</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Estimate & Booking ============ -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">RESERVATION</p>
+      <h2>예상 견적 · 예약</h2>
+      <p class="section-desc">코스와 차종을 선택하시면 예상 금액을 바로 확인하실 수 있습니다.<br>기본 운영 매일 15:00~21:00 (사전 조율 시 야간·새벽 작업 가능)</p>
+    </div>
+
+    <div class="book-layout">
+      <div>
+        <!-- Step 1: Course -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-title"><span class="step-no">01</span>세차 코스 선택</span>
+            <span class="step-hint">하루 소수 정예 · 꼼꼼 시공</span>
+          </div>
+          <div class="course-list" id="courseList"></div>
+        </div>
+
+        <!-- Step 2: Vehicle Size -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-title"><span class="step-no">02</span>차종 선택</span>
+            <span class="step-hint">현장 오염도·크기에 따라 조정 가능</span>
+          </div>
+          <div class="chip-grid" id="sizeGrid"></div>
+        </div>
+
+        <!-- Step 3: Options & Review Benefit -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-title"><span class="step-no">03</span>케어 옵션 &amp; 리뷰 혜택</span>
+            <span class="step-hint">선택 사항</span>
+          </div>
+          <div class="addon-list" id="addonList"></div>
+        </div>
+
+        <!-- Step 4: Booking Info -->
+        <div class="step-block" id="bookingFormSection">
+          <div class="step-head">
+            <span class="step-title"><span class="step-no">04</span>예약 정보 입력</span>
+            <span class="step-hint">입력 후 문자로 바로 접수</span>
+          </div>
+
+          <div class="panel">
+            <div class="field">
+              <label class="label" for="areaSelect">방문 지역 (서울)</label>
+              <select id="areaSelect" class="select"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="bookDate">희망 날짜</label>
+                <input id="bookDate" class="input" type="date">
+              </div>
+              <div class="field">
+                <label class="label" for="bookTime">희망 시간대</label>
+                <select id="bookTime" class="select">
+                  <option value="15:00">15:00 (오후 3시)</option>
+                  <option value="17:00">17:00 (오후 5시)</option>
+                  <option value="19:00">19:00 (오후 7시)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="carModel">차종 · 모델명</label>
+                <input id="carModel" class="input" type="text" placeholder="예: 제네시스 GV70">
+              </div>
+              <div class="field">
+                <label class="label" for="carPlate">차량 번호 뒷자리</label>
+                <input id="carPlate" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 1234">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="custName">예약자 성함</label>
+                <input id="custName" class="input" type="text" placeholder="홍길동">
+              </div>
+              <div class="field">
+                <label class="label" for="custPhone">연락처</label>
+                <input id="custPhone" class="input" type="tel" placeholder="010-0000-0000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="custMemo">상세 위치 · 요청사항</label>
+              <textarea id="custMemo" class="textarea" placeholder="예: 지하 2층 B3 구역, 조수석 시트 얼룩 확인 부탁드립니다"></textarea>
+            </div>
           </div>
         </div>
 
-        <div class="field">
-          <label class="label" for="revBody">솔직한 후기</label>
-          <textarea id="revBody" class="textarea" placeholder="시공 만족도나 좋았던 부분을 짧게 남겨 주세요."></textarea>
-        </div>
-
-        <button class="btn-gold" id="submitReviewBtn">후기 등록하기</button>
-      </div>
-
-      <div class="step-head" style="margin-top:16px;">
-        <span class="step-title">등록된 후기</span>
-        <span class="step-hint" id="appReviewCount">0건</span>
-      </div>
-      <div id="reviewListWrap"></div>
-    </section>
-
-    <!-- VIEW 3: CORPORATE & FAQ -->
-    <section id="view-corp" class="view">
-      <div class="panel">
-        <div class="step-head" style="margin-bottom:4px;">
-          <span class="step-title">법인 · 임원차량 정기 세차</span>
-          <span class="step-hint">3대 이상 10% 할인</span>
-        </div>
-        <p style="font-size:13px;color:var(--ink-dim);margin:0 0 8px;">
-          외부 워터리스 세차 기준 단가입니다. 비대면 법인카드 결제(페이업 링크·수기)·현장 카드결제·지출증빙 현금영수증 발급 가능합니다.
-        </p>
-        <table class="corp-table">
-          <thead>
-            <tr><th>관리 주기</th><th>비고</th><th>월 요금 (1대)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>월 1회</td><td>약 1시간 30분</td><td>70,000원</td></tr>
-            <tr><td>월 2회</td><td>격주 정기 관리</td><td>100,000원</td></tr>
-            <tr><td>월 4회 (추천)</td><td>주 1회 상시 관리</td><td>120,000원</td></tr>
-            <tr><td>내부 디테일 추가</td><td>1회당 추가</td><td>+50,000원~</td></tr>
-          </tbody>
-        </table>
-        <a class="btn-gold" href="tel:010-5489-8995">법인 · 정기관리 상담 전화</a>
-      </div>
-
-      <div class="panel">
-        <div class="step-head" style="margin-bottom:4px;">
-          <span class="step-title">자주 묻는 질문</span>
-        </div>
-        <div class="faq-item open">
-          <button class="faq-q"><span>지하주차장에서도 세차가 가능한가요?</span><span>⌄</span></button>
-          <div class="faq-a">네! 차담은 무소음 워터리스 방식이라 물이 튀거나 소음이 나지 않습니다. 아파트·오피스텔 지하주차장 어디서든 조용히 작업합니다.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q"><span>밤이나 새벽 시간대에도 맡길 수 있나요?</span><span>⌄</span></button>
-          <div class="faq-a">기본 운영은 매일 15:00~21:00이지만, 사전 조율하시면 야간 시간대 작업도 가능합니다.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q"><span>카드 결제와 현금영수증이 되나요?</span><span>⌄</span></button>
-          <div class="faq-a">네, 비대면 카드 결제(페이업 카톡·문자 링크, 수기 결제 · 개인/법인카드 가능), 현장 카드 결제, 계좌이체, 현금영수증(소득공제/지출증빙) 모두 지원합니다.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q"><span>리뷰 이벤트 혜택은 어떻게 받나요?</span><span>⌄</span></button>
-          <div class="faq-a">작업 후 당근 또는 네이버 리뷰 작성을 약속해 주시면 연막 살균(3만 원 상당) 또는 고체 왁스 중 1가지를 무료로 시공해 드립니다.</div>
+        <!-- Step 5: Payment Method -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-title"><span class="step-no">05</span>결제 방법 선택</span>
+            <span class="step-hint">온라인 선결제 · 현장 결제</span>
+          </div>
+          <div class="panel">
+            <div class="addon-list" id="payMethodList"></div>
+            <div id="payDetailBox" style="margin-top:12px;"></div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- VIEW 3: SAVED BOOKINGS -->
-    <section id="view-history" class="view">
-      <div class="step-head">
-        <span class="step-title">최근 만든 예약서</span>
-        <span class="step-hint" id="historyCount">0건</span>
+      <!-- Live Estimate Receipt -->
+      <aside class="summary-side">
+        <div class="receipt">
+          <h2 class="receipt-title">예상 견적서</h2>
+          <div id="receiptLines"></div>
+          <div class="receipt-total">
+            <span class="receipt-total-label">예상 합계</span>
+            <span class="receipt-total-val" id="receiptTotal">70,000원</span>
+          </div>
+          <div class="receipt-note">
+            결제 수단은 아래에서 선택하실 수 있으며, 심한 오염이나 특수 차종은 현장 확인 후 금액이 조정될 수 있습니다.
+          </div>
+          <button class="btn-gold" id="submitBookingBtn" type="button">결제 방법 포함 예약서 만들기</button>
+          <a class="btn-outline" style="margin-top:8px;" href="tel:010-5489-8995">바로 전화로 문의 (010-5489-8995)</a>
+        </div>
+      </aside>
+    </div>
+
+    <details class="history-box">
+      <summary>최근 만든 예약서 <span class="hist-count" id="historyCount">0건</span></summary>
+      <div id="historyList" style="padding-bottom:6px;"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q" type="button"><span>지하주차장에서도 세차가 가능한가요?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">네! 차담은 무소음 워터리스 방식이라 물이 튀거나 소음이 나지 않습니다. 아파트·오피스텔 지하주차장 어디서든 조용히 작업합니다.</div>
       </div>
-      <div id="historyList"></div>
-    </section>
-  </main>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>밤이나 새벽 시간대에도 맡길 수 있나요?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">기본 운영은 매일 15:00~21:00이며, 사전 조율하시면 야간·새벽 시간대 작업도 가능합니다.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>카드 결제와 현금영수증이 되나요?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">네, 비대면 카드 결제(페이업 카톡·문자 링크, 수기 결제 · 개인/법인카드 가능), 현장 카드 결제, 계좌이체, 현금영수증(소득공제/지출증빙) 모두 지원합니다.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>리뷰 이벤트 혜택은 어떻게 받나요?</span><span class="faq-icon">+</span></button>
+        <div class="faq-a">작업 후 당근 또는 네이버 리뷰 작성을 약속해 주시면 연막 살균(3만 원 상당) 또는 고체 왁스 중 1가지를 무료로 시공해 드립니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer class="biz-footer">
-    차담 출장세차 · 사업자등록번호 475-09-03451 (간이과세자)<br>
-    활동 지역: 서울 전 지역 · 문의 010-5489-8995
-  </footer>
-</div>
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <img class="footer-emblem" src="assets/img/logo-emblem.png" alt="">
+    <p class="footer-brand">차담 출장세차</p>
+    <p class="footer-meta">사업자등록번호 475-09-03451 (간이과세자) · 문의 <a href="tel:010-5489-8995">010-5489-8995</a></p>
+    <p class="footer-meta">활동 지역: 서울 강남·송파·강동 · 하남 미사</p>
+    <p class="footer-slogan">CHADAM · PREMIUM MOBILE CAR CARE</p>
+  </div>
+</footer>
 
-<!-- Mobile Sticky Bottom Bar -->
+<!-- Mobile Sticky Bottom Bar (visible while the booking section is on screen) -->
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-price-box">
     <span class="sticky-label">예상 견적</span>
     <span class="sticky-val" id="stickyTotal">70,000원</span>
   </div>
-  <button class="sticky-cta" id="stickyCtaBtn">예약서 만들기</button>
+  <button class="sticky-cta" id="stickyCtaBtn" type="button">예약서 만들기</button>
 </div>
 
 <!-- Booking Confirmation Modal -->
@@ -1287,12 +975,37 @@ a {
     <h3 class="modal-title">예약서가 준비됐어요</h3>
     <p class="modal-desc">아래 버튼을 누르면 문자 앱이 열리면서 예약 내용이 자동으로 들어갑니다.</p>
     <textarea id="bookingSummaryText" class="summary-box" readonly></textarea>
-    <div id="bookingAutoStatus" style="display:none;margin:10px 0 0;padding:11px 13px;border-radius:12px;font-size:13px;line-height:1.45;font-weight:700;"></div>
+    <div id="bookingAutoStatus" style="display:none;margin:12px 0 0;padding:12px 14px;border-radius:2px;font-size:13px;line-height:1.5;font-weight:500;"></div>
     <div class="modal-btns">
       <a class="btn-emerald" id="sendSmsLink" href="sms:010-5489-8995">문자로 예약 접수하기</a>
       <button type="button" class="btn-outline" id="selectSummaryBtn">예약 내용 복사하기</button>
       <a class="btn-outline" href="tel:010-5489-8995">전화로 바로 접수 (010-5489-8995)</a>
-      <button class="btn-outline" id="closeModalBtn">닫기</button>
+      <button type="button" class="btn-outline" id="closeModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Install Guide Modal -->
+<div class="modal-backdrop" id="installModal">
+  <div class="modal-card">
+    <h3 class="modal-title">홈 화면에 앱처럼 추가</h3>
+    <p class="modal-desc">설치 없이 바탕화면에 <strong>차담세차</strong> 아이콘을 추가해 바로 열 수 있어요.</p>
+    <div class="install-guide-list">
+      <div class="install-guide-item">
+        <strong>안드로이드 (크롬)</strong>
+        오른쪽 위 <strong>⋮ (점 3개)</strong> → <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong> → <strong>추가</strong>
+      </div>
+      <div class="install-guide-item">
+        <strong>아이폰 (사파리)</strong>
+        아래 가운데 <strong>공유(□↑)</strong> → <strong>홈 화면에 추가</strong> → <strong>추가</strong>
+      </div>
+      <div class="install-guide-item">
+        <strong>카톡·피클 안에서 여셨다면</strong>
+        먼저 <strong>크롬</strong> 또는 <strong>사파리</strong>로 주소를 열어 주세요!
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-emerald" id="closeInstallModalBtn">확인</button>
     </div>
   </div>
 </div>
@@ -1305,7 +1018,7 @@ a {
 
   const COURSES = [
     { id: 'basic_combo', name: '내외부 기본 워터리스', desc: '외부 무소음 워터리스 + 실내 기본 청소', price: 70000, best: false },
-    { id: 'full_detail', name: '기본 + 내부 디테일', desc: '실내외 정밀 케어 · 오염 집중 관리', price: 100000, best: true },
+    { id: 'full_detail', name: '기본 + 내부 풀케어', desc: '실내외 정밀 케어 · 오염 집중 관리', price: 100000, best: true },
     { id: 'inner_only', name: '내부 디테일', desc: '시트·도어트림·틈새 집중 클리닝', price: 50000, best: false },
     { id: 'outer_only', name: '외부 워터리스', desc: '도장면·유리·휠 무소음 외부 케어', price: 50000, best: false },
     { id: 'monthly', name: '월 정기 세차', desc: '차종·방문 주기·주차 여건 확인 후 맞춤 견적 안내', price: 0, inquiry: true, best: false }
@@ -1432,6 +1145,7 @@ a {
     wrap.innerHTML = '';
     COURSES.forEach(c => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'course-card' + (state.course === c.id ? ' selected' : '');
       btn.innerHTML = `
         <div class="course-info">
@@ -1455,6 +1169,7 @@ a {
     wrap.innerHTML = '';
     SIZES.forEach(s => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'chip-card' + (state.size === s.id ? ' selected' : '');
       btn.innerHTML = `<span class="chip-label">${s.label}</span><span class="chip-sub">${s.add ? '+' + won(s.add) : '기본'}</span>`;
       btn.onclick = () => {
@@ -1473,6 +1188,7 @@ a {
     ADDONS.forEach(a => {
       const selected = state.addons.includes(a.id);
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'addon-row' + (a.benefit ? ' benefit' : '') + (selected ? ' selected' : '');
       btn.innerHTML = `
         <div>
@@ -1533,18 +1249,18 @@ a {
         ? `<a class="btn-gold" href="${escapeHtml(payLink)}" target="_blank" rel="noopener">카드로 바로 결제하기</a>`
         : '';
       box.innerHTML = `
-        <div style="background:var(--bg);border:1px solid var(--gold-border);border-radius:10px;padding:12px;font-size:12.5px;color:var(--ink-dim);line-height:1.55;">
-          <strong style="color:var(--gold);">페이업 비대면 카드결제 안내</strong><br>
-          예약서를 보내 주시면 확인 후 <strong style="color:var(--ink);">카톡(알림톡)·문자 결제 링크</strong>를 보내 드립니다. (카드번호 수기 결제도 가능)<br>
+        <div style="background:var(--bg-deep);border:1px solid var(--gold-border);border-radius:2px;padding:14px;font-size:12.5px;color:var(--ink-dim);line-height:1.7;">
+          <strong style="color:var(--gold);font-weight:500;">페이업 비대면 카드결제 안내</strong><br>
+          예약서를 보내 주시면 확인 후 <strong style="color:var(--ink);font-weight:500;">카톡(알림톡)·문자 결제 링크</strong>를 보내 드립니다. (카드번호 수기 결제도 가능)<br>
           개인·법인카드 모두 가능 · 5만 원 이상 할부 · 카드 영수증 자동 발행
           ${payLinkBtn}
         </div>
       `;
     } else if (state.payMethod === 'transfer') {
       box.innerHTML = `
-        <div style="background:var(--bg);border:1px solid var(--line-hi);border-radius:10px;padding:12px;font-size:13px;line-height:1.6;">
+        <div style="background:var(--bg-deep);border:1px solid var(--line-hi);border-radius:2px;padding:14px;font-size:13px;line-height:1.7;">
           <div style="color:var(--ink-dim);font-size:12px;margin-bottom:4px;">입금 계좌 (길게 눌러 복사)</div>
-          <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--gold);user-select:all;">토스뱅크 1002-9221-3950</div>
+          <div style="font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--gold);user-select:all;">토스뱅크 1002-9221-3950</div>
           <div style="color:var(--ink-dim);font-size:12px;margin-top:2px;">예금주: 차담 출장세차 (한시현)</div>
           <div class="field-row" style="margin-top:10px;">
             <select id="crTypeSel" class="select">
@@ -1563,7 +1279,7 @@ a {
       inp.oninput = () => { state.cashReceiptNum = inp.value; saveDraft(); };
     } else {
       box.innerHTML = `
-        <div style="background:var(--bg);border:1px solid var(--line-hi);border-radius:10px;padding:12px;font-size:12.5px;color:var(--ink-dim);line-height:1.55;">
+        <div style="background:var(--bg-deep);border:1px solid var(--line-hi);border-radius:2px;padding:14px;font-size:12.5px;color:var(--ink-dim);line-height:1.7;">
           작업 완료 후 차량 상태를 함께 확인하신 뒤, 현장 카드단말기 또는 현금으로 결제하실 수 있습니다. (현장 현금영수증 발행 가능)
         </div>
       `;
@@ -1592,7 +1308,7 @@ a {
     document.getElementById('historyCount').textContent = `${list.length}건`;
     const wrap = document.getElementById('historyList');
     if (!list.length) {
-      wrap.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-mute);font-size:13.5px;">아직 만든 예약서가 없어요.</div>';
+      wrap.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-mute);font-size:13px;font-weight:300;">아직 만든 예약서가 없어요.</div>';
       return;
     }
     wrap.innerHTML = list.map(item => `
@@ -1602,7 +1318,7 @@ a {
           <span class="history-total">${item.isInquiry ? '별도 문의' : won(item.total)}</span>
         </div>
         <div class="history-detail">
-          <strong>${escapeHtml(item.courseName)}</strong> (${escapeHtml(item.sizeLabel)})<br>
+          <strong style="color:var(--white);font-weight:500;">${escapeHtml(item.courseName)}</strong> (${escapeHtml(item.sizeLabel)})<br>
           ${escapeHtml(item.carModel || '차종 미기재')} ${item.carPlate ? '/ ' + escapeHtml(item.carPlate) : ''} · ${escapeHtml(item.time)}
         </div>
       </div>
@@ -1669,8 +1385,8 @@ a {
     if (autoEl) {
       if (BACKEND_URL) {
         autoEl.style.display = 'block';
-        autoEl.style.background = '#eef4ff';
-        autoEl.style.color = '#25467a';
+        autoEl.style.background = 'rgba(185,154,91,0.14)';
+        autoEl.style.color = '#D2B77C';
         autoEl.textContent = '⏳ 시현님께 자동 접수 중...';
         fetch(BACKEND_URL, {
           method: 'POST',
@@ -1697,13 +1413,13 @@ a {
           .then(res => res.json())
           .then(data => {
             if (!data || !data.ok) throw new Error('not ok');
-            autoEl.style.background = '#e7f8ee';
-            autoEl.style.color = '#157347';
+            autoEl.style.background = 'rgba(125,190,154,0.16)';
+            autoEl.style.color = '#9BD8B4';
             autoEl.textContent = '✅ 시현님께 자동 접수 및 이메일 알림이 전송됐어요!';
           })
           .catch(() => {
-            autoEl.style.background = '#fff4e5';
-            autoEl.style.color = '#8a5300';
+            autoEl.style.background = 'rgba(217,123,123,0.14)';
+            autoEl.style.color = '#E5A0A0';
             autoEl.textContent = '⚠️ 자동 접수에 실패했어요. 아래 문자나 전화로 예약해 주세요.';
           });
       } else {
@@ -1803,7 +1519,7 @@ a {
 
     const wrap = document.getElementById('reviewListWrap');
     if (list.length === 0) {
-      wrap.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-mute);font-size:13.5px;">아직 등록된 후기가 없어요. 첫 번째 후기를 남겨 주세요!</div>';
+      wrap.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-mute);font-size:13px;font-weight:300;">아직 등록된 후기가 없어요. 첫 번째 후기를 남겨 주세요!</div>';
       return;
     }
 
@@ -1890,19 +1606,6 @@ a {
     }
   }
 
-  // Tabs
-  document.querySelectorAll('.seg-btn').forEach(btn => {
-    btn.onclick = () => {
-      const target = btn.getAttribute('data-view');
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + target).classList.add('active');
-      document.getElementById('stickyBar').style.display = target === 'book' ? 'flex' : 'none';
-      if (target === 'history') renderHistory();
-      if (target === 'reviews') { renderReviews(); loadReviews(); }
-    };
-  });
-
   // Star picker
   document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
     btn.onclick = () => {
@@ -1936,6 +1639,99 @@ a {
   document.getElementById('closeModalBtn').onclick = () => {
     document.getElementById('confirmModal').classList.remove('open');
   };
+  document.getElementById('confirmModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+  });
+
+  // Copy business e-mail
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'creep110@naver.com';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('이메일 주소를 복사했어요: ' + email);
+      } catch {
+        showToast('이메일: ' + email);
+      }
+    });
+  }
+
+  // Header scroll state + mobile nav
+  const header = document.getElementById('siteHeader');
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Active nav link on scroll
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[data-nav]'));
+  const navSections = navLinks
+    .map(a => document.getElementById(a.getAttribute('data-nav')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && navSections.length) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-nav') === e.target.id));
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    navSections.forEach(s => navIO.observe(s));
+  }
+
+  // Reveal on scroll
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    const revIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revIO.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(el => revIO.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  // Mobile sticky estimate bar (shows while booking section is in view)
+  const stickyBar = document.getElementById('stickyBar');
+  const bookingSection = document.getElementById('booking');
+  if ('IntersectionObserver' in window && bookingSection && stickyBar) {
+    const stickyIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        stickyBar.classList.toggle('show', e.isIntersecting);
+      });
+    }, { threshold: 0.06 });
+    stickyIO.observe(bookingSection);
+  }
 
   // Init
   renderCourses();
@@ -1949,46 +1745,45 @@ a {
   renderReviews();
   loadReviews();
 
-  // PWA Service Worker & Home Screen Install Button
+  // PWA Service Worker & Home Screen Install Buttons
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   let deferredInstallPrompt = null;
-  const installBtn = document.getElementById('installAppBtn');
+  const installBtns = Array.from(document.querySelectorAll('.js-install'));
   const installModal = document.getElementById('installModal');
   const closeInstallBtn = document.getElementById('closeInstallModalBtn');
 
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone && installBtn) {
-    installBtn.style.display = 'none';
+  if (isStandalone) {
+    installBtns.forEach(b => { b.style.display = 'none'; });
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    if (installBtn && !isStandalone) installBtn.textContent = '앱 설치';
   });
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    if (installBtn) installBtn.style.display = 'none';
+    installBtns.forEach(b => { b.style.display = 'none'; });
   });
 
-  if (installBtn) {
-    installBtn.addEventListener('click', async () => {
+  installBtns.forEach(btn => {
+    btn.addEventListener('click', async () => {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
           deferredInstallPrompt = null;
-          installBtn.style.display = 'none';
+          installBtns.forEach(b => { b.style.display = 'none'; });
         }
       } else if (installModal) {
         installModal.classList.add('open');
       }
     });
-  }
+  });
 
   if (closeInstallBtn && installModal) {
     closeInstallBtn.addEventListener('click', () => installModal.classList.remove('open'));
@@ -1998,30 +1793,5 @@ a {
   }
 })();
 </script>
-
-<!-- Install Guide Modal -->
-<div class="modal-backdrop" id="installModal">
-  <div class="modal">
-    <h3 class="modal-title">홈 화면에 앱처럼 추가</h3>
-    <p class="modal-desc">설치 없이 바탕화면에 <strong>차담세차</strong> 아이콘을 추가해 바로 열 수 있어요.</p>
-    <div class="install-guide-list">
-      <div class="install-guide-item">
-        <strong>안드로이드 (크롬)</strong>
-        오른쪽 위 <strong>⋮ (점 3개)</strong> → <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong> → <strong>추가</strong>
-      </div>
-      <div class="install-guide-item">
-        <strong>아이폰 (사파리)</strong>
-        아래 가운데 <strong>공유(□↑)</strong> → <strong>홈 화면에 추가</strong> → <strong>추가</strong>
-      </div>
-      <div class="install-guide-item">
-        <strong>카톡·피클 안에서 여셨다면</strong>
-        먼저 <strong>크롬</strong> 또는 <strong>사파리</strong>로 주소를 열어 주세요!
-      </div>
-    </div>
-    <div class="modal-btns">
-      <button type="button" class="btn-emerald" id="closeInstallModalBtn">확인</button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
